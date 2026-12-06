@@ -29,3 +29,64 @@ iot-scanner/
 ├── .env.example         # Environment variable template
 ├── build.sh             # macOS/Linux PyInstaller build script
 └── build.bat            # Windows PyInstaller build script
+
+```
+
+## Installation & Setup
+
+### 1. Clone the Repository
+```bash
+git clone [https://github.com/kennethrediger1-max/iot-scanner.git](https://github.com/kennethrediger1-max/iot-scanner.git)
+cd iot-scanner
+```
+
+### 2. Create a Virtual Environment & Install Dependencies
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements-dev.txt
+```
+
+**macOS / Linux:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+```
+
+### 3. Environment Configuration
+Copy the example environment file and adjust values if needed:
+```bash
+cp .env.example .env
+```
+*(No private API keys are required for local operation. Do not commit `.env` to version control.)*
+
+## Running the Application
+
+**Windows (Run PowerShell as Administrator):**
+```powershell
+python -m uvicorn app.main:app --port 8000
+```
+
+**macOS / Linux:**
+```bash
+sudo "$(which python)" -m uvicorn app.main:app --port 8000
+```
+
+Once running, open your browser to: **http://127.0.0.1:8000**
+
+## Running Tests
+```bash
+pytest -q tests
+```
+
+## Building a Standalone Executable
+PyInstaller builds for the OS it runs on, so run the appropriate script on your target platform:
+- **Windows:** `build.bat` -> outputs `dist\iot-scanner.exe` (prompts for Administrator)
+- **macOS / Linux:** `./build.sh` -> outputs `dist/iot-scanner` (run with `sudo`)
+
+> **Note:** Nmap must still be installed on the target machine running the executable.
+
+## Legal & Ethical Disclaimer
+Only scan networks that you own or have explicit written permission to test. Unauthorized network scanning may violate local, state, or federal laws.
